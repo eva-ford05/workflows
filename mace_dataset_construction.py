@@ -1,7 +1,3 @@
-from ase.io import read, iread, write
-from ase.io.trajectory import Trajectory
-import glob
-import os
 
 '''
 this script intakes all trajectory files in the current working directory and outputs a randomly split training and testing xyz file for MACE MLIP training/fine-tuning.
@@ -13,7 +9,12 @@ dataset leakage occurs when there are highly correlated structures in the train 
 if the user desires to eliminate dataset leakage in their workflow, they are recommended to refer to mace_dataset_construction_no_leakage.py 
 '''
 
-##### USER DEFINED PARAMETERS #####
+from ase.io import read, iread, write
+from ase.io.trajectory import Trajectory
+import glob
+import os
+
+##### user defined parameters #####
 # output filename stem for subsequent file naming
 output_stem = 'iteration_1'
 # output directory name
